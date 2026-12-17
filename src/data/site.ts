@@ -38,7 +38,7 @@ export const stackGroups = [
   },
   {
     label: "Backend",
-    items: ["Python", "FastAPI", , "Java", "C / C++"],
+    items: ["Node.js(In-Process)","Python", "FastAPI", " C++"],
   },
   {
     label: "Data",
