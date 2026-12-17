@@ -1,5 +1,5 @@
-import { Award, GraduationCap, Languages } from "lucide-react";
-import { certifications, education, languages } from "@/data/site";
+import { Award, GraduationCap, Languages, Users } from "lucide-react";
+import { certifications, education, languages, leadership } from "@/data/site";
 import { AuditNote } from "./audit";
 import { Section, SectionHeading } from "./section";
 import { Reveal } from "./ui/reveal";
@@ -99,6 +99,48 @@ export function Journey() {
           </Reveal>
         </div>
       </div>
+
+      <Reveal className="mt-14">
+        <aside className="card-surface relative overflow-hidden rounded-3xl p-6 md:p-8">
+          <div
+            className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-accent/10 blur-3xl"
+            aria-hidden="true"
+          />
+          <div className="relative grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <h3 className="flex items-center gap-2 font-display text-xl font-semibold text-fg">
+                <Users className="size-4.5 text-accent" aria-hidden="true" />
+                Beyond the code
+              </h3>
+              <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+                Leadership & activities
+              </p>
+              <p className="mt-4 max-w-sm font-mono text-[11px] leading-relaxed text-muted">
+                Coordinating national-level events taught me the same thing as
+                shipping software: clear ownership and good checklists beat
+                heroics.
+              </p>
+            </div>
+
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {leadership.map((item) => (
+                <li key={`${item.role}-${item.org}`} className="flex gap-3">
+                  <span
+                    className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-sm font-medium text-fg">{item.role}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                      {item.org}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </Reveal>
     </Section>
   );
 }
