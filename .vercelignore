@@ -1,0 +1,5 @@
+# Not needed to build or serve the Next.js portfolio.
+legacy/
+.github/
+AGENTS.md
+README.md

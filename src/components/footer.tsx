@@ -10,7 +10,7 @@ export function Footer() {
         <p>© 2026 Rajvardhan Abhay Pilankar</p>
         <p className="text-center">
           Built with Next.js &amp; TypeScript ·{" "}
-          <span className="text-accent">0 trackers · 0 cookies</span>
+          <span className="text-accent">0 cookies · privacy-first analytics</span>
         </p>
         <button
           type="button"

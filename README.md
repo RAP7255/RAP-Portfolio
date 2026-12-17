@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajvardhan Pilankar — Portfolio
 
-## Getting Started
+Single-page portfolio built with Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4, and Motion. Content lives in typed source files (`src/data/site.ts`); the site is statically rendered and needs no environment variables.
 
-First, run the development server:
+## Local development
+
+Requires Node.js 22.x and npm. Next.js 16 requires at least Node.js 20.9.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm run build      # production build
+npm run check      # lint + typecheck + build
+```
 
-## Learn More
+CI runs these checks on every push to `main` and every pull request via `.github/workflows/ci.yml`, then starts the production build locally and runs `check:deploy` against it.
 
-To learn more about Next.js, take a look at the following resources:
+### Post-deploy check
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`scripts/check-deploy.mjs` verifies a running deployment:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` returns `200` with the expected sections and content
+- security headers from `next.config.ts` are present and `X-Powered-By` is hidden
+- `/rajvardhan.jpg`, `/Rajvardhan_Pilankar_Resume.pdf`, and `/icon.svg` return `200` with the right content types
+- an unknown route returns `404` with the custom 404 page
+- the Vercel Web Analytics script endpoint is reachable
 
-## Deploy on Vercel
+Run it against any deployment URL:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run check:deploy -- https://your-deployment.example.com
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# or set DEPLOY_URL (PowerShell)
+$env:DEPLOY_URL = "https://your-deployment.example.com"; npm run check:deploy
+```
+
+After enabling Web Analytics on Vercel, require the analytics endpoint to pass as well:
+
+```bash
+npm run check:deploy -- https://your-deployment.example.com --require-analytics
+```
+
+The analytics check is a warning by default because `/_vercel/insights/script.js` only exists on Vercel once Web Analytics is enabled for the project.
+
+## Deploy to Vercel
+
+The repository is ready for Vercel:
+
+- `vercel.json` sets the framework to Next.js, installs with `npm ci`, and builds with `npm run build`
+- `package.json` pins `engines.node` to `22.x`
+- `.vercelignore` keeps the `legacy/` archive and repository docs out of uploads
+- security headers and `poweredByHeader: false` are applied from `next.config.ts`
+- `@vercel/analytics` is wired into `src/app/layout.tsx` using `<Analytics />` from `@vercel/analytics/next`
+
+### Dashboard import
+
+1. Push this repository to GitHub (`main` is the production branch).
+2. In the Vercel dashboard, choose **Add New → Project** and import the repository.
+3. Keep the detected settings: framework **Next.js**, root directory `.`, install command `npm ci`, build command `npm run build`, Node.js **22.x**. No environment variables are required.
+4. Deploy. Pushes to `main` create production deployments; pull requests and other branches get preview deployments.
+5. In the Vercel project, open the **Analytics** settings and enable **Web Analytics**. Redeploy if Vercel asks you to.
+6. Optionally add a custom domain under **Settings → Domains**. No code changes are needed.
+7. Run the post-deploy check against the production URL, adding `--require-analytics` once Web Analytics is enabled.
+
+### CLI deploy (optional)
+
+```bash
+npm install --global vercel
+vercel login
+vercel link
+vercel --prod
+```
+
+Web Analytics is cookieless and first-party; no analytics environment variables are needed. Data starts appearing in the Vercel dashboard after the project is deployed with Web Analytics enabled.
+
+## Project layout
+
+- `src/app/` — layout, page, global styles, custom 404, metadata
+- `src/components/` — sections, command palette, boot sequence, inspect mode, 404 terminal
+- `src/data/site.ts` — profile, experience, projects, education, certifications, leadership
+- `public/` — portrait and résumé PDF
+- `scripts/check-deploy.mjs` — post-deploy smoke test
+- `next.config.ts` — security headers and `@tailwindcss/turbopack` loader
+- `legacy/` — archived pre-redesign static site (not deployed)
