@@ -79,7 +79,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         label: "Open résumé",
         hint: "PDF",
         icon: Download,
-        keywords: "cv download resume",
+        keywords: " download resume",
         run: () => {
           window.open(profile.resume, "_blank", "noopener,noreferrer");
           onClose();
