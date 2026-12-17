@@ -7,25 +7,25 @@ import { Reveal } from "./ui/reveal";
 import { RoleRotator } from "./ui/role-rotator";
 
 const terminalLines: { cmd: string; out: string[] }[] = [
-  { cmd: "whoami", out: ["Rajvardhan Pilankar — software engineer · B.Tech 2026"] },
+  { cmd: "whoami", out: ["Rajvardhan Pilankar — Forward Deployed Engineer · B.Tech 2026"] },
   {
-    cmd: "role --current",
+    cmd: "experience",
     out: ["Forward Deployed Engineer @ Ufeus · Apr – Sep 2026"],
   },
   {
-    cmd: "focus",
+    cmd: "status",
     out: [
-      "backend engineering · system design · full-stack",
-      "building reliable, practical software",
+      "building and upgrading · open to work",
+      "looking for opportunities to contribute",
     ],
   },
   {
     cmd: "ls stack/",
-    out: ["React · Next.js · TypeScript · FastAPI · Python · PostgreSQL"],
+    out: ["React.js · Next.js · TypeScript · FastAPI · Python · PostgreSQL"],
   },
   {
     cmd: "cat now.txt",
-    out: ["building a new project · backend APIs + security"],
+    out: ["building a new project · Upgrading skills · Learning by building"],
   },
 ];
 
@@ -94,7 +94,7 @@ export function Hero() {
                 download
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border-strong bg-panel/60 px-5 text-sm font-medium text-fg backdrop-blur transition hover:border-accent/50 hover:bg-panel active:scale-[0.98]"
               >
-                Download résumé
+                Download resume
                 <Download className="size-4" aria-hidden="true" />
               </a>
 

@@ -10,24 +10,23 @@ export const profile = {
   github: "https://github.com/RAP7255",
   linkedin: "https://linkedin.com/in/rajvardhan-pilankar",
   resume: "/Rajvardhan_Pilankar_Resume.pdf",
-  availability: "Open to software engineering roles · 2026",
-  roles: ["Software Engineer", "Full-Stack Developer", "Forward Deployed Engineer"],
+  availability: "Open to software engineering roles ",
+  roles: ["Forward Deployed Engineer","Software Engineer", "Full-Stack Developer" ],
   intro:
     "I build real-world software, turn ideas into working products, and enjoy figuring out how things work under the hood. Always learning, experimenting, and building something new.",
 };
 
 export const marqueeItems = [
-  "React",
+  "React.js",
   "Next.js",
   "TypeScript",
   "FastAPI",
   "Python",
   "PostgreSQL",
-  "Java",
-  "PHP",
   "Swagger",
   "Jira",
   "Git / GitHub",
+  "Manual testing",
   "Docker",
   "Linux",
 ];
@@ -39,11 +38,11 @@ export const stackGroups = [
   },
   {
     label: "Backend",
-    items: ["Python", "FastAPI", "PHP", "Java", "C / C++"],
+    items: ["Python", "FastAPI", , "Java", "C / C++"],
   },
   {
     label: "Data",
-    items: ["PostgreSQL", "MySQL", "SQLAlchemy", "Alembic"],
+    items: ["PostgreSQL", "MySQL", "SQLAlchemy"],
   },
   {
     label: "Workflow & tools",
@@ -88,7 +87,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "nova",
-    name: "NOVA — Offline Emergency Alert System",
+    name: "NOVA - Offline Emergency Alert System",
     period: "Final year project",
     summary:
       "An offline SOS alert system for low-network areas. Phones form a decentralised mesh where every device is both sender and receiver, relaying messages hop by hop over BLE — no internet or cellular needed.",
@@ -166,7 +165,7 @@ export const leadership = [
 
 export const education = [
   {
-    period: "Aug 2023 – Completed Jun 2026",
+    period: "Aug 2023 –  Jun 2026",
     title: "B.Tech in Computer Science Engineering",
     org: "Shivaji University, Kolhapur — TKIET, Warananagar",
     score: "CGPA: 8.4",
@@ -178,7 +177,7 @@ export const education = [
     score: "84.40%",
   },
   {
-    period: "Completed Mar 2020",
+    period: " Mar 2020",
     title: "Secondary School Certificate (SSC)",
     org: "TKEA, Warananagar",
     score: "88.40%",

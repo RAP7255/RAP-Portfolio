@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Clock, Mail, MapPin, Server, Terminal } from "lucide-react";
+import { Briefcase, Clock, Hammer, Mail, MapPin } from "lucide-react";
 import { profile, stackGroups } from "@/data/site";
 import { AuditNote } from "./audit";
 import { Section, SectionHeading } from "./section";
@@ -8,8 +8,12 @@ import { Reveal } from "./ui/reveal";
 const facts = [
   { icon: MapPin, label: "Location", value: "Kolhapur, Maharashtra" },
   { icon: Mail, label: "Email", value: profile.email },
-  { icon: Server, label: "Focus", value: "Backend engineering · system design" },
-  { icon: Terminal, label: "Currently", value: "New project + Clarity CRM" },
+  { icon: Hammer, label: "Now", value: "Building and upgrading" },
+  {
+    icon: Briefcase,
+    label: "Status",
+    value: "Open to work",
+  },
 ];
 
 export function About() {
@@ -72,9 +76,9 @@ export function About() {
               from development to debugging and testing.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-              I&apos;m currently focused on getting better at backend
-              engineering, system design, and building software that&apos;s
-              reliable, practical, and useful.
+              I&apos;m currently building and upgrading my skills, and I&apos;m
+              open to opportunities where I can contribute, learn, and ship
+              software that&apos;s reliable, practical, and useful.
             </p>
           </Reveal>
 

@@ -15,7 +15,7 @@ export function Journey() {
       />
 
       <AuditNote id="04" className="mb-8">
-        Education and certification details match my résumé exactly. Nothing
+        Education and certification details match my resume exactly. Nothing
         inflated, nothing hidden.
       </AuditNote>
 
