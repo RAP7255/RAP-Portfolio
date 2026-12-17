@@ -1,5 +1,5 @@
 import { Award, GraduationCap, Languages } from "lucide-react";
-import { certifications, education } from "@/data/site";
+import { certifications, education, languages } from "@/data/site";
 import { AuditNote } from "./audit";
 import { Section, SectionHeading } from "./section";
 import { Reveal } from "./ui/reveal";
@@ -8,13 +8,13 @@ export function Journey() {
   return (
     <Section id="journey">
       <SectionHeading
-        index="05"
+        index="04"
         eyebrow="Journey"
         title="The route so far."
         description="Diploma to B.Tech, certifications alongside — and a habit of learning by building."
       />
 
-      <AuditNote id="05" className="mb-8">
+      <AuditNote id="04" className="mb-8">
         Education and certification details match my résumé exactly. Nothing
         inflated, nothing hidden.
       </AuditNote>
@@ -80,12 +80,21 @@ export function Journey() {
           </div>
 
           <Reveal delay={0.12}>
-            <div className="flex items-center gap-3 rounded-2xl border border-border bg-panel/60 px-5 py-4">
-              <Languages className="size-4 shrink-0 text-accent" aria-hidden="true" />
-              <p className="text-sm text-muted">
-                <span className="font-medium text-fg">Languages:</span> English,
-                Hindi, Marathi
+            <div className="rounded-2xl border border-border bg-panel/60 px-5 py-4">
+              <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+                <Languages className="size-4 text-accent" aria-hidden="true" />
+                Languages
               </p>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {languages.map((language) => (
+                  <li
+                    key={language}
+                    className="rounded-md border border-border bg-panel-2/60 px-2 py-1 font-mono text-[11px] text-fg/80"
+                  >
+                    {language}
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
         </div>

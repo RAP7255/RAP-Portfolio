@@ -1,11 +1,5 @@
 import Image from "next/image";
-import {
-  Clock,
-  Layers,
-  Mail,
-  MapPin,
-  Terminal,
-} from "lucide-react";
+import { Clock, Mail, MapPin, Server, Terminal } from "lucide-react";
 import { profile, stackGroups } from "@/data/site";
 import { AuditNote } from "./audit";
 import { Section, SectionHeading } from "./section";
@@ -14,8 +8,8 @@ import { Reveal } from "./ui/reveal";
 const facts = [
   { icon: MapPin, label: "Location", value: "Kolhapur, Maharashtra" },
   { icon: Mail, label: "Email", value: profile.email },
-  { icon: Layers, label: "Focus", value: "Full-stack product engineering" },
-  { icon: Terminal, label: "Currently", value: "Clarity CRM + a new build" },
+  { icon: Server, label: "Focus", value: "Backend engineering · system design" },
+  { icon: Terminal, label: "Currently", value: "New project + Clarity CRM" },
 ];
 
 export function About() {
@@ -24,7 +18,7 @@ export function About() {
       <SectionHeading
         index="01"
         eyebrow="About"
-        title="Engineer first. Product-minded by design."
+        title="I like building things that work."
       />
 
       <AuditNote id="01" className="mb-8">
@@ -65,17 +59,22 @@ export function About() {
         <div>
           <Reveal>
             <p className="text-base leading-relaxed text-fg/90 md:text-lg">
-              I&apos;m a Computer Science engineer from Kolhapur, finishing my
-              B.Tech at TKIET, Warananagar. I like owning a product end to end —
-              data models, APIs, interfaces, and the tests that prove it works.
+              I&apos;m a software engineer who enjoys working across the stack,
+              understanding problems, and turning ideas into functional
+              products.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-              As a{" "}
-              <span className="font-medium text-fg">Forward Deployed Engineer</span>{" "}
-              at Ufeus, I worked across frontend, backend and QA on the Zuluprops
-              real estate platform and its CRM. These days I&apos;m upgrading my
-              full-stack toolkit — architecture, APIs, testing and product
-              thinking — while building a new project alongside Clarity CRM.
+              I&apos;ve had hands-on experience building and improving real-world
+              software, working with frontend, backend, APIs, and testing. At
+              Ufeus, I worked as a{" "}
+              <span className="font-medium text-fg">Forward Deployed Engineer</span>,
+              contributing to a live product and getting involved in everything
+              from development to debugging and testing.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
+              I&apos;m currently focused on getting better at backend
+              engineering, system design, and building software that&apos;s
+              reliable, practical, and useful.
             </p>
           </Reveal>
 

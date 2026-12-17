@@ -3,56 +3,30 @@ export const profile = {
   shortName: "Rajvardhan Pilankar",
   firstName: "Rajvardhan",
   lastName: "Pilankar",
-  role: "Full-Stack Developer & Forward Deployed Engineer",
+  role: "Software Engineer",
   location: "Kolhapur, Maharashtra, India",
   email: "pilankarrajvardhan@gmail.com",
   phone: "+91 91464 05670",
   github: "https://github.com/RAP7255",
   linkedin: "https://linkedin.com/in/rajvardhan-pilankar",
   resume: "/Rajvardhan_Pilankar_Resume.pdf",
-  availability: "Open to SDE / full-stack roles · 2026",
-  roles: [
-    "Full-Stack Developer",
-    "Forward Deployed Engineer",
-    "Product-Minded Builder",
-  ],
+  availability: "Open to software engineering roles · 2026",
+  roles: ["Software Engineer", "Full-Stack Developer", "Forward Deployed Engineer"],
   intro:
-    "I build full-stack web products end to end — from role-aware CRM platforms to resilient offline systems. These days I'm going deeper into full-stack engineering and building something new.",
+    "I build real-world software, turn ideas into working products, and enjoy figuring out how things work under the hood. Always learning, experimenting, and building something new.",
 };
 
-export const stats = [
-  {
-    value: "1",
-    label: "Patent granted",
-    detail: "NOVA · Indian Patent No. 484816-001",
-  },
-  {
-    value: "FDE",
-    label: "Forward Deployed Engineer",
-    detail: "Ufeus · Apr – Sep 2026",
-  },
-  {
-    value: "5",
-    label: "Projects built",
-    detail: "Full-stack, Android & cryptography",
-  },
-  {
-    value: "8.24",
-    label: "CGPA · B.Tech CSE",
-    detail: "TKIET, Warananagar",
-  },
-];
-
 export const marqueeItems = [
-  "Next.js",
   "React",
+  "Next.js",
   "TypeScript",
   "FastAPI",
   "Python",
   "PostgreSQL",
   "Java",
   "PHP",
-  "Tailwind CSS",
+  "Swagger",
+  "Jira",
   "Git / GitHub",
   "Docker",
   "Linux",
@@ -61,42 +35,42 @@ export const marqueeItems = [
 export const stackGroups = [
   {
     label: "Frontend",
-    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Bootstrap", "HTML / CSS"],
+    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML / CSS"],
   },
   {
     label: "Backend",
     items: ["Python", "FastAPI", "PHP", "Java", "C / C++"],
   },
   {
-    label: "Data & Tools",
-    items: ["PostgreSQL", "MySQL", "Git / GitHub", "Docker", "Linux", "XAMPP", "VS Code"],
+    label: "Data",
+    items: ["PostgreSQL", "MySQL", "SQLAlchemy", "Alembic"],
   },
   {
-    label: "CS Foundations",
-    items: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks", "RSA cryptography"],
+    label: "Workflow & tools",
+    items: ["Git / GitHub", "Swagger", "Jira", "Docker", "Linux", "Claude AI", "Manual testing", "Product design"],
   },
 ];
 
 export const clarity = {
   name: "Clarity AI CRM",
-  kicker: "Featured · Personal project · Live",
-  tagline: "AI-assisted, role-aware CRM workspace for modern sales teams.",
+  kicker: "Featured · Individual project · Live",
+  tagline: "A CRM for sales teams to manage customers efficiently.",
   period: "2026 – Present",
   live: "https://claritycrmai.vercel.app",
   repo: "https://github.com/RAP7255/Project-CRM",
   summary:
-    "A full-stack CRM that keeps the everyday sales workflow in one place: capture leads, qualify them with explainable scoring, work a pipeline, log activities, chat securely and get coaching hints — built to run on free-tier infrastructure.",
+    "Built solo, end to end: lead creation, a sales pipeline, user dashboards and internal chat, with AI assist and AI verdicts, report generation, admin system monitoring, account invitations, logs and role-based access.",
   buildPoints: [
-    "Rules-first AI: explainable lead scoring, next-best-action, duplicate detection and call summaries that work even with no external model.",
-    "Complete workflow: leads, contacts, pipeline kanban, activities, reports with CSV export, notifications and internal chat.",
-    "Shipped end to end: Next.js 16 + FastAPI + PostgreSQL on Vercel, Render and Neon with GitHub Actions CI/CD.",
+    "Core sales workflow: lead creation, pipeline, user dashboards, internal chat and customer tracking in one workspace.",
+    "AI assist and AI verdicts, report generation, account invitations, activity logs and system monitoring for admins.",
+    "Security and role-based access built into the product from the start — shipped on Vercel, Render and Neon with CI/CD.",
   ],
   systemPoints: [
     "Auth: short-lived JWT access tokens with rotating refresh tokens, scrypt password hashing, lockout, rate limiting and revocable server-side sessions.",
     "Access control: strict RBAC scoping across Superadmin, Manager and Sales Agent roles — even a Superadmin cannot read customer records.",
     "Data protection: end-to-end encrypted chat where the server never sees plaintext, encrypted secrets at rest, audit logs and a fail-closed docs surface.",
   ],
-  stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "FastAPI", "PostgreSQL", "Docker", "GitHub Actions"],
+  stack: ["React", "Next.js", "Python", "FastAPI", "PostgreSQL", "Manual testing", "Git / GitHub"],
   note: "Free-tier demo — the API may take a moment to wake up.",
 };
 
@@ -104,7 +78,6 @@ export type Project = {
   id: string;
   name: string;
   period: string;
-  status?: string;
   summary: string;
   lens: string;
   stack: string[];
@@ -115,49 +88,51 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "nova",
-    name: "NOVA — Offline Emergency Communication",
-    period: "2025 – Present",
-    status: "Patent granted · In development",
+    name: "NOVA — Offline Emergency Alert System",
+    period: "Final year project",
     summary:
-      "Android-based offline emergency messaging split across two apps — NOVA User and NOVA Admin — using BLE advertising, scanning and GATT for multi-hop device-to-device relaying without internet or cellular connectivity. The architecture has been granted an Indian patent (No. 484816-001); the apps are still in active development.",
+      "An offline SOS alert system for low-network areas. Phones form a decentralised mesh where every device is both sender and receiver, relaying messages hop by hop over BLE — no internet or cellular needed.",
     lens:
-      "No server means there is no central authority to trust: every relayed alert is only as trustworthy as the next hop. Designing for spoofed and replayed messages in a decentralised network taught me to think about failure modes before features.",
-    stack: ["Java", "Android", "BLE Advertising", "GATT", "Multi-hop relay"],
+      "With no central server, trust has to be designed into the network itself. Reasoning about spoofed and replayed alerts across a multi-hop mesh was the hardest part of the build.",
+    stack: ["Android Studio", "Java", "BLE", "ESP32", "GATT"],
+    link: { label: "Source", href: "https://github.com/RAP7255/NOVA-BETA" },
     icon: "radio",
   },
   {
     id: "dues",
-    name: "College Dues Management Portal",
-    period: "Feb 2025 – May 2025",
+    name: "College No Dues",
+    period: "2025",
     summary:
-      "Web portal to manage hostel, bus and accounts dues through GRN. Role-based access for Admin, Manager and Student with real-time updates, CRUD workflows and modular backend logic built collaboratively with Git.",
+      "Students were queueing across departments just to collect signatures for a no-dues form. I built a system that automates that manual approval workflow end to end.",
     lens:
-      "Three different roles see three different surfaces. Keeping students, managers and admins inside their own lanes with server-side checks is access control in practice.",
-    stack: ["PHP", "MySQL", "Bootstrap", "Git"],
+      "A process problem before it was a code problem: model each department's approval, then let the software chase signatures instead of students.",
+    stack: ["PHP", "MySQL", "JavaScript", "HTML / CSS"],
+    link: { label: "Source", href: "https://github.com/RAP7255/CollageNoDues" },
     icon: "wallet",
   },
   {
-    id: "resort",
-    name: "Resort Booking Website",
-    period: "Oct 2023 – Apr 2024",
-    summary:
-      "Responsive resort booking site with Razorpay payment integration, optimised MySQL queries and a clean booking flow — deployed live on Hostinger.",
-    lens:
-      "A live checkout has nowhere to hide. Building one taught me why input validation, secret handling and HTTPS are non-negotiable in anything that touches money.",
-    stack: ["HTML / CSS", "JavaScript", "PHP", "MySQL", "Razorpay"],
-    icon: "hotel",
-  },
-  {
     id: "rsa",
-    name: "Text File Encryption with RSA",
-    period: "2023",
+    name: "RSA Text File Encryption",
+    period: "College project",
     summary:
-      "C++ implementation of RSA key generation, file encryption and decryption — generating public/private keys, encrypting text files and restoring the original content.",
+      "A short C++ exercise in public-key cryptography: generate RSA keys and encrypt or decrypt text files.",
     lens:
-      "Textbook RSA is a great way to understand public-key cryptography — and to see why real systems add OAEP padding and 2048+ bit keys.",
-    stack: ["C++", "RSA", "Cryptography"],
+      "Textbook RSA — enough to see why real systems add padding and use much larger keys.",
+    stack: ["C++", "RSA"],
     link: { label: "Source", href: "https://github.com/RAP7255/RSA-Algorithm-Encryption" },
     icon: "lock",
+  },
+  {
+    id: "resort",
+    name: "Fantasy Beach Resort",
+    period: "Diploma final year project",
+    summary:
+      "Booking and portfolio website for a real resort, built during my diploma and used by actual guests.",
+    lens:
+      "A live site for a real business: content, bookings and mobile layouts had to work for guests, not just look good in a demo.",
+    stack: ["PHP", "JavaScript", "HTML / CSS", "MySQL"],
+    link: { label: "Visit site", href: "https://www.fantasybeachresort.com" },
+    icon: "hotel",
   },
 ];
 
@@ -167,16 +142,18 @@ export const experience = [
     role: "Forward Deployed Engineer",
     period: "Apr 2026 – Sep 2026",
     mode: "Remote",
-    product: "Zuluprops Real Estate Platform",
+    product: "Zuluprops.com",
+    productHref: "https://zuluprops.com",
+    productNote: "India's first AI-powered real-estate listing and search platform",
     mark: "LOG 01",
     bullets: [
-      "Contributed to the Zuluprops real estate platform across frontend, backend and application testing.",
-      "Developed a CRM to manage client leads, property listings, builder information and related real-estate data using React.js, Next.js, Python, FastAPI and PostgreSQL.",
-      "Built new features across the platform, improving application capabilities and streamlining business workflows.",
-      "Performed end-to-end manual testing from user and developer perspectives — identifying defects, validating functionality and protecting release quality.",
-      "Built responsive web pages for desktop, tablet and mobile, and used Claude AI for assisted development, debugging and code optimisation.",
+      "Worked on Zuluprops.com — India's first AI-powered real-estate listing and searching platform.",
+      "Manually tested every page, listed all the bugs, reported them in Jira and solved them according to priority.",
+      "Developed various new features across the product and made every page responsive for major screen sizes.",
+      "Designed user dashboards and built a centralized system to manage all property listing data.",
+      "Built a system to manage customer leads and track their progress — an in-house CRM for the sales team.",
     ],
-    stack: ["React.js", "Next.js", "Python", "FastAPI", "PostgreSQL", "Manual QA", "Claude AI"],
+    stack: ["React", "Next.js", "Swagger", "FastAPI", "Claude", "Manual testing", "Jira", "Git / GitHub", "Product design"],
   },
 ];
 
@@ -223,39 +200,30 @@ export const certifications = [
   },
 ];
 
+export const languages = ["English", "Hindi", "Marathi"];
+
 export const now = {
-  intro:
-    "Clarity CRM is still evolving, and a new full-stack project is in progress. Alongside that, I'm sharpening the fundamentals that make products reliable.",
-  building: [
-    {
-      name: "Clarity AI CRM",
-      status: "In progress",
-      text: "Refining the CRM workspace, AI assistance and the deployment pipeline — the project keeps growing as I learn.",
-      href: clarity.live,
-      repo: clarity.repo,
-    },
-    {
-      name: "New project",
-      status: "In progress",
-      text: "A new full-stack product is taking shape. More details when it's ready to show.",
-    },
-  ],
+  project: {
+    name: "New project",
+    status: "In progress",
+    text: "A new build is taking shape — focused on levelling up my backend API and security engineering. Details when it's ready to show.",
+  },
   upgrading: [
     {
-      title: "Full-stack architecture",
-      text: "Next.js App Router, React, FastAPI and PostgreSQL — designing systems that stay maintainable as they grow.",
+      title: "Backend engineering",
+      text: "Designing APIs and data models that stay clear as the product grows.",
     },
     {
-      title: "Product engineering",
-      text: "Taking features from schema and API all the way to a shipped interface, with QA on both sides.",
+      title: "System design",
+      text: "Thinking in services, queues and failure modes before writing the first endpoint.",
     },
     {
-      title: "AI-assisted development",
-      text: "Using Claude to debug faster, review code and explore better implementations.",
+      title: "API & security",
+      text: "Auth, validation and access control treated as product features, not afterthoughts.",
     },
     {
-      title: "Release quality",
-      text: "End-to-end manual testing, CI/CD and the boring checks that keep releases predictable.",
+      title: "Reliable delivery",
+      text: "Testing, CI/CD and the boring checks that keep releases predictable.",
     },
   ],
 };

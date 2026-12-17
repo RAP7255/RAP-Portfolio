@@ -3,24 +3,26 @@
 import { useState } from "react";
 import {
   ArrowUpRight,
-  Award,
   Blocks,
   CheckCircle2,
   Code2,
+  Construction,
   ExternalLink,
   Hotel,
   LockKeyhole,
   RadioTower,
   Sparkles,
+  TrendingUp,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { clarity, projects, type Project } from "@/data/site";
+import { clarity, now, projects, type Project } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { AuditNote } from "./audit";
 import { Section, SectionHeading } from "./section";
 import { GithubIcon } from "./ui/brand-icons";
+import { Reveal } from "./ui/reveal";
 
 const projectIcons: Record<Project["icon"], LucideIcon> = {
   radio: RadioTower,
@@ -203,6 +205,83 @@ function CrmMockup() {
   );
 }
 
+function NewProjectCard() {
+  return (
+    <Reveal>
+      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-dashed border-border-strong bg-panel/40 p-6 md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-amber">
+            <Construction className="size-3.5" aria-hidden="true" />
+            On the workbench
+          </p>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber/35 bg-amber-soft px-2.5 py-0.5 font-mono text-[10px] text-amber">
+            <span className="relative flex size-1.5" aria-hidden="true">
+              <span className="absolute inline-flex size-full animate-ping-soft rounded-full bg-amber" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-amber" />
+            </span>
+            {now.project.status}
+          </span>
+        </div>
+
+        <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-fg md:text-[1.7rem]">
+          {now.project.name}
+        </h3>
+        <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted md:text-[15px]">
+          {now.project.text}
+        </p>
+
+        <p className="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[11px] text-muted">
+          <span className="text-accent" aria-hidden="true">
+            $
+          </span>
+          npm run build
+          <span className="inline-block h-3.5 w-1.5 animate-blink bg-accent" aria-hidden="true" />
+        </p>
+      </article>
+    </Reveal>
+  );
+}
+
+function UpgradingPanel() {
+  return (
+    <Reveal delay={0.08}>
+      <aside className="card-surface flex h-full flex-col rounded-3xl p-6 md:p-8">
+        <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-fg">
+          <TrendingUp className="size-4.5 text-accent" aria-hidden="true" />
+          Currently upgrading
+        </h3>
+        <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+          Backend · APIs · security
+        </p>
+
+        <ul className="mt-6 space-y-5">
+          {now.upgrading.map((item, index) => (
+            <li key={item.title} className="flex gap-3">
+              <span className="mt-0.5 font-mono text-[10px] tracking-[0.16em] text-accent">
+                0{index + 1}
+              </span>
+              <div>
+                <p className="text-sm font-medium text-fg">{item.title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted">
+                  {item.text}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="#contact"
+          className="mt-auto inline-flex items-center gap-1.5 border-t border-border pt-5 font-mono text-[11px] text-muted transition hover:text-accent"
+        >
+          Open to software engineering roles · 2026
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        </a>
+      </aside>
+    </Reveal>
+  );
+}
+
 function FeaturedClarity() {
   const [tab, setTab] = useState<"build" | "systems">("build");
   const tabs = [
@@ -350,13 +429,6 @@ function ProjectCard({ project }: { project: Project }) {
         {project.name}
       </h3>
 
-      {project.status && (
-        <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-amber/35 bg-amber-soft px-2.5 py-0.5 font-mono text-[10px] text-amber">
-          <Award className="size-3" aria-hidden="true" />
-          {project.status}
-        </p>
-      )}
-
       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
         {project.summary}
       </p>
@@ -385,7 +457,7 @@ function ProjectCard({ project }: { project: Project }) {
           >
             <p className="mt-3 rounded-xl border border-dashed border-accent/50 bg-accent-soft px-3.5 py-3 font-mono text-[11px] leading-relaxed text-fg/85">
               <span className="mr-2 font-semibold text-accent">
-                LENS //
+                LENS {"//"}
               </span>
               {project.lens}
             </p>
@@ -424,19 +496,26 @@ export function Work() {
   return (
     <Section id="work">
       <SectionHeading
-        index="02"
-        eyebrow="Selected Work"
-        title="Things I've built — and how I think about the hard parts."
-        description="A featured full-stack product plus four projects that shaped how I work. Open the notes on any card to see how I approached the hard parts."
+        index="03"
+        eyebrow="Work & Now"
+        title="Selected work — and what's next."
+        description="A live CRM, a mesh alert system, a resort site used in production, and a new build in progress. Open the notes on any card to see how I approached the hard parts."
       />
 
-      <AuditNote id="02" className="mb-8">
-        Details below come from the public Clarity CRM repository. NOVA is
-        marked in development — the granted patent covers its architecture, not
-        a finished product.
+      <AuditNote id="03" className="mb-8">
+        Links go to public repositories and live sites. Clarity was built
+        individually; NOVA and Fantasy Beach Resort were college projects. The
+        new project is genuinely in progress.
       </AuditNote>
 
-      <FeaturedClarity />
+      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <NewProjectCard />
+        <UpgradingPanel />
+      </div>
+
+      <div className="mt-6">
+        <FeaturedClarity />
+      </div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {projects.map((project) => (

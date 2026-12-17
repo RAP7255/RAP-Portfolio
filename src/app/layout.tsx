@@ -24,37 +24,35 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${profile.shortName} — Full-Stack Developer & Forward Deployed Engineer`,
+    default: `${profile.shortName} — Software Engineer`,
     template: `%s · ${profile.shortName}`,
   },
-  description:
-    "Rajvardhan Pilankar is a full-stack developer and Forward Deployed Engineer building web products end to end — from role-aware CRM platforms to offline emergency communication systems.",
+  description: profile.intro,
   keywords: [
     "Rajvardhan Pilankar",
+    "Software Engineer",
     "Full-Stack Developer",
-    "Forward Deployed Engineer",
+    "Backend Engineer",
+    "System Design",
     "Next.js",
     "React",
     "FastAPI",
     "Python",
     "PostgreSQL",
-    "Product Engineering",
     "Portfolio",
   ],
   authors: [{ name: profile.name }],
   creator: profile.name,
   openGraph: {
     type: "website",
-    title: `${profile.shortName} — Full-Stack Developer & Forward Deployed Engineer`,
-    description:
-      "I build full-stack web products end to end. Currently leveling up my full-stack toolkit and building a new project alongside Clarity CRM.",
+    title: `${profile.shortName} — Software Engineer`,
+    description: profile.intro,
     siteName: `${profile.shortName} · Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.shortName} — Full-Stack Developer & Forward Deployed Engineer`,
-    description:
-      "I build full-stack web products end to end — from role-aware CRM platforms to resilient offline systems.",
+    title: `${profile.shortName} — Software Engineer`,
+    description: profile.intro,
   },
   robots: { index: true, follow: true },
 };
@@ -73,6 +71,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('rp-booted')){document.documentElement.setAttribute('data-boot','1')}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-bg font-sans text-fg antialiased">
         <Providers>{children}</Providers>
       </body>

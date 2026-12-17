@@ -8,13 +8,13 @@ export function Experience() {
   return (
     <Section id="experience">
       <SectionHeading
-        index="03"
+        index="02"
         eyebrow="Experience"
-        title="Forward-deployed: close to the product, close to the users."
-        description="One role, full exposure. I worked where the client platform meets real business workflows — shipping features, testing them from both sides, and keeping releases reliable."
+        title="Forward-deployed, end to end."
+        description="One role, full exposure: shipping features, testing what breaks, and keeping a live product moving."
       />
 
-      <AuditNote id="03" className="mb-8">
+      <AuditNote id="02" className="mb-8">
         No client data here. Ufeus and Zuluprops are described at capability
         level only — nothing confidential is reproduced on this page.
       </AuditNote>
@@ -57,9 +57,20 @@ export function Experience() {
                     </li>
                     <li className="inline-flex items-center gap-1.5">
                       <Briefcase className="size-3.5 text-accent" aria-hidden="true" />
-                      {job.product}
+                      <a
+                        href={job.productHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-border-strong underline-offset-2 transition hover:text-accent hover:decoration-accent/60"
+                      >
+                        {job.product}
+                      </a>
                     </li>
                   </ul>
+
+                  <p className="mt-2 font-mono text-[11px] leading-relaxed text-muted">
+                    {job.productNote}
+                  </p>
 
                   <ul className="mt-6 space-y-3 border-t border-border pt-6">
                     {job.bullets.map((bullet) => (

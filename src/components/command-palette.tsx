@@ -46,10 +46,9 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
     };
     return [
       { id: "about", group: "Navigate", label: "About", icon: ArrowUpRight, run: go("about") },
-      { id: "work", group: "Navigate", label: "Selected Work", icon: ArrowUpRight, run: go("work") },
-      { id: "experience", group: "Navigate", label: "Field Deployment", icon: ArrowUpRight, keywords: "internship ufeus fde zuluprops", run: go("experience") },
-      { id: "now", group: "Navigate", label: "Currently building", icon: ArrowUpRight, keywords: "now learning upgrading new project", run: go("now") },
-      { id: "journey", group: "Navigate", label: "Education & Certifications", icon: ArrowUpRight, keywords: "college degree", run: go("journey") },
+      { id: "experience", group: "Navigate", label: "Experience", icon: ArrowUpRight, keywords: "internship ufeus fde zuluprops", run: go("experience") },
+      { id: "work", group: "Navigate", label: "Work & Now", icon: ArrowUpRight, keywords: "projects clarity nova rsa resort", run: go("work") },
+      { id: "journey", group: "Navigate", label: "Education, Certifications & Languages", icon: ArrowUpRight, keywords: "college degree languages", run: go("journey") },
       { id: "contact", group: "Navigate", label: "Contact", icon: ArrowUpRight, run: go("contact") },
       {
         id: "theme",

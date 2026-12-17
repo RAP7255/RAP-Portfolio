@@ -5,9 +5,8 @@ import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Journey } from "@/components/journey";
 import { Nav } from "@/components/nav";
-import { Now } from "@/components/now";
-import { ProofStrip } from "@/components/proof-strip";
 import { SectionDivider } from "@/components/section";
+import { TechStrip } from "@/components/tech-strip";
 import { Work } from "@/components/work";
 
 export default function Home() {
@@ -16,14 +15,12 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <ProofStrip />
+        <TechStrip />
         <About />
-        <SectionDivider />
-        <Work />
         <SectionDivider />
         <Experience />
         <SectionDivider />
-        <Now />
+        <Work />
         <SectionDivider />
         <Journey />
         <SectionDivider />

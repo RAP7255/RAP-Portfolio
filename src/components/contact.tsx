@@ -30,16 +30,15 @@ export function Contact() {
           <div className="relative">
             <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">
               <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-              06 <span className="text-muted">{"//"}</span> Contact
+              05 <span className="text-muted">{"//"}</span> Contact
             </p>
             <h2 className="mx-auto mt-4 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-fg md:text-6xl">
               Let&apos;s build something that{" "}
               <span className="text-accent">holds up.</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-              I&apos;m open to full-stack, forward-deployed and product-focused
-              engineering roles. The fastest way to reach me is email — or copy
-              it below.
+              I&apos;m open to full-stack, backend and forward-deployed engineering
+              roles. The fastest way to reach me is email — or copy it below.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -117,7 +116,7 @@ export function Contact() {
         </div>
       </Reveal>
 
-      <AuditNote id="06" className="mt-6">
+      <AuditNote id="05" className="mt-6">
         No form backend and no stored messages — Copy email writes to your
         clipboard locally, Email me opens your mail client. Zero cookies are set
         by this site.

@@ -11,9 +11,8 @@ import { ThemeToggle } from "./ui/theme-toggle";
 
 const links = [
   { id: "about", label: "About" },
-  { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
-  { id: "now", label: "Now" },
+  { id: "work", label: "Work" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];

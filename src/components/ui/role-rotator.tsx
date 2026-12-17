@@ -22,15 +22,15 @@ export function RoleRotator({ roles }: { roles: string[] }) {
   }
 
   return (
-    <span className="inline-flex h-[1.35em] items-center overflow-hidden align-bottom leading-none">
-      <AnimatePresence mode="wait" initial={false}>
+    <span className="inline-grid h-[1.35em] items-center overflow-hidden align-bottom leading-none">
+      <AnimatePresence initial={false}>
         <motion.span
           key={role}
           initial={{ y: "110%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-110%", opacity: 0 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block"
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="col-start-1 row-start-1 inline-block whitespace-nowrap"
         >
           {role}
         </motion.span>

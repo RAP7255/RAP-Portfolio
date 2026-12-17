@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { ThemeProvider } from "next-themes";
 import { AuditBanner, AuditProvider } from "./audit";
+import { BootSequence } from "./boot-sequence";
 import { SmoothScroll } from "./smooth-scroll";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -19,6 +20,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <BootSequence />
       <AuditProvider>
         <SmoothScroll />
         {children}

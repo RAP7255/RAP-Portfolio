@@ -7,7 +7,7 @@ import { Reveal } from "./ui/reveal";
 import { RoleRotator } from "./ui/role-rotator";
 
 const terminalLines: { cmd: string; out: string[] }[] = [
-  { cmd: "whoami", out: ["Rajvardhan Pilankar — CS engineer · B.Tech 2026"] },
+  { cmd: "whoami", out: ["Rajvardhan Pilankar — software engineer · B.Tech 2026"] },
   {
     cmd: "role --current",
     out: ["Forward Deployed Engineer @ Ufeus · Apr – Sep 2026"],
@@ -15,8 +15,8 @@ const terminalLines: { cmd: string; out: string[] }[] = [
   {
     cmd: "focus",
     out: [
-      "full-stack product engineering",
-      "leveling up: architecture, APIs, testing, product thinking",
+      "backend engineering · system design · full-stack",
+      "building reliable, practical software",
     ],
   },
   {
@@ -25,7 +25,7 @@ const terminalLines: { cmd: string; out: string[] }[] = [
   },
   {
     cmd: "cat now.txt",
-    out: ["building Clarity AI CRM + a new project (in progress)"],
+    out: ["building a new project · backend APIs + security"],
   },
 ];
 
