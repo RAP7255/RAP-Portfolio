@@ -208,22 +208,4 @@ export const now = {
     status: "In progress",
     text: "A new build is taking shape — focused on levelling up my backend API and security engineering. Details when it's ready to show.",
   },
-  upgrading: [
-    {
-      title: "Backend engineering",
-      text: "Designing APIs and data models that stay clear as the product grows.",
-    },
-    {
-      title: "System design",
-      text: "Thinking in services, queues and failure modes before writing the first endpoint.",
-    },
-    {
-      title: "API & security",
-      text: "Auth, validation and access control treated as product features, not afterthoughts.",
-    },
-    {
-      title: "Reliable delivery",
-      text: "Testing, CI/CD and the boring checks that keep releases predictable.",
-    },
-  ],
 };

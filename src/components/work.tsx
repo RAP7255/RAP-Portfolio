@@ -12,7 +12,6 @@ import {
   LockKeyhole,
   RadioTower,
   Sparkles,
-  TrendingUp,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -238,46 +237,6 @@ function NewProjectCard() {
           <span className="inline-block h-3.5 w-1.5 animate-blink bg-accent" aria-hidden="true" />
         </p>
       </article>
-    </Reveal>
-  );
-}
-
-function UpgradingPanel() {
-  return (
-    <Reveal delay={0.08}>
-      <aside className="card-surface flex h-full flex-col rounded-3xl p-6 md:p-8">
-        <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-fg">
-          <TrendingUp className="size-4.5 text-accent" aria-hidden="true" />
-          Currently upgrading
-        </h3>
-        <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
-          Backend · APIs · security
-        </p>
-
-        <ul className="mt-6 space-y-5">
-          {now.upgrading.map((item, index) => (
-            <li key={item.title} className="flex gap-3">
-              <span className="mt-0.5 font-mono text-[10px] tracking-[0.16em] text-accent">
-                0{index + 1}
-              </span>
-              <div>
-                <p className="text-sm font-medium text-fg">{item.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
-                  {item.text}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href="#contact"
-          className="mt-auto inline-flex items-center gap-1.5 border-t border-border pt-5 font-mono text-[11px] text-muted transition hover:text-accent"
-        >
-          Open to software engineering roles · 2026
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </a>
-      </aside>
     </Reveal>
   );
 }
@@ -508,9 +467,8 @@ export function Work() {
         new project is genuinely in progress.
       </AuditNote>
 
-      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <div>
         <NewProjectCard />
-        <UpgradingPanel />
       </div>
 
       <div className="mt-6">
