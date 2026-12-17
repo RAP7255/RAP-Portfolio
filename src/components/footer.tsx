@@ -9,8 +9,7 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 font-mono text-[11px] text-muted sm:flex-row">
         <p>© 2026 Rajvardhan Abhay Pilankar</p>
         <p className="text-center">
-          Built with Next.js &amp; TypeScript ·{" "}
-          <span className="text-accent">0 cookies · privacy-first analytics</span>
+          Built with Next.js &amp; TypeScript
         </p>
         <button
           type="button"

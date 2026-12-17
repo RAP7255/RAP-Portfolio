@@ -77,7 +77,6 @@ export function BootSequence() {
               </div>
               <div className="mt-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
                 <span>shipping</span>
-                <span>0 cookies · privacy-first analytics</span>
               </div>
             </div>
           </div>

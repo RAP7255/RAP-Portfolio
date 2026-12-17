@@ -79,7 +79,7 @@ export default function NotFound() {
         </div>
 
         <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-          status: 404 · 0 cookies · privacy-first analytics
+          status: 404
         </p>
       </div>
     </main>
