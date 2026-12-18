@@ -165,7 +165,7 @@ export const leadership = [
 
 export const education = [
   {
-    period: "Aug 2023 –  Jun 2026",
+    period: "Aug 2023 – Completed Jun 2026",
     title: "B.Tech in Computer Science Engineering",
     org: "Shivaji University, Kolhapur — TKIET, Warananagar",
     score: "CGPA: 8.4",
